@@ -3,21 +3,22 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Built by BuildProven](https://img.shields.io/badge/Built%20by-BuildProven-blue)](https://buildproven.ai)
 
-AI-powered keyword research tool. Get keyword data in under 3 seconds. **Free and open source** - bring your own DataForSEO API key.
+Keyword research without the monthly subscription. Bring your own DataForSEO API key, pay DataForSEO only for what you look up, and run it yourself. **Free and open source.**
+
+I built it with Claude Code because I wanted volume and difficulty for a handful of keywords now and then, not another SEO tool billing me every month.
 
 ---
 
-> **Built by [BuildProven](https://buildproven.ai)**
-> AI-assisted product development for experienced professionals. Built by Brett Stark.
+> **Built by [BuildProven](https://buildproven.ai)**, a program director's AI lab. Real builds, honest verdicts. By Brett Stark.
 
 ---
 
 ## Features
 
-- **Lightning Fast** - Results in <3 seconds
-- **Simple UX** - Maximum 3 clicks from landing to results
-- **Privacy-First** - We don't store your keyword searches
-- **Bring Your Own API Key** - Use your DataForSEO account for real data
+- **No subscription** - your own DataForSEO account, pay per lookup
+- **Simple** - type keywords, get the numbers
+- **Private** - turn off caching with `PRIVACY_MODE=true` and searches aren't stored
+- **Try it free** - with no API key it runs on sample data, so you can poke around first
 
 ### Keyword Data Provided
 

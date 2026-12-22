@@ -119,13 +119,14 @@ function validateOrigin(req: NextRequest): boolean {
 function setCorsHeaders(req: NextRequest, response: NextResponse): void {
   const origin = req.headers.get('origin')
 
-  // Only set CORS headers if origin is present and allowed
-  if (
-    origin &&
-    (ALLOWED_ORIGINS.includes(origin) ||
-      origin === `${req.nextUrl.protocol}//${req.nextUrl.host}`)
-  ) {
-    response.headers.set('Access-Control-Allow-Origin', origin)
+  // Send back our own allowlisted value, never the request header itself
+  const sameOrigin = `${req.nextUrl.protocol}//${req.nextUrl.host}`
+  const allowedOrigin = [...ALLOWED_ORIGINS, sameOrigin].find(
+    allowed => allowed === origin
+  )
+
+  if (allowedOrigin) {
+    response.headers.set('Access-Control-Allow-Origin', allowedOrigin)
     response.headers.set('Access-Control-Allow-Credentials', 'true')
     response.headers.set(
       'Access-Control-Allow-Methods',

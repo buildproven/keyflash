@@ -56,14 +56,8 @@ const jsonLd = {
   url: baseUrl,
   offers: {
     '@type': 'Offer',
-    price: '29',
+    price: '0',
     priceCurrency: 'USD',
-    priceValidUntil: '2025-12-31',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '50',
   },
 }
 

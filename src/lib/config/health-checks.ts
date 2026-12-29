@@ -8,6 +8,7 @@
 
 import https from 'https'
 import { logger } from '@/lib/utils/logger'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 export interface HealthCheckResult {
   service: string
@@ -24,8 +25,7 @@ export async function checkRedisHealth(): Promise<HealthCheckResult> {
   const startTime = Date.now()
 
   try {
-    const url = process.env.UPSTASH_REDIS_REST_URL
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN
+    const { url, token } = redisCredentials()
 
     // Skip if Redis not configured
     if (!url || !token) {

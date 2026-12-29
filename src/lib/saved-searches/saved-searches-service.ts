@@ -9,6 +9,7 @@ import type {
   CreateSavedSearchInput,
   UpdateSavedSearchInput,
 } from '@/types/saved-search'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 // FIX-008: Custom error for service infrastructure failures
 export class ServiceUnavailableError extends Error {
@@ -44,8 +45,7 @@ class SavedSearchesService {
   private isConfigured = false
 
   constructor() {
-    const url = process.env.UPSTASH_REDIS_REST_URL
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN
+    const { url, token } = redisCredentials()
 
     if (url && token) {
       try {

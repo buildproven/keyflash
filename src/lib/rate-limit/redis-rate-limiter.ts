@@ -2,6 +2,7 @@ import { Redis } from '@upstash/redis'
 import * as https from 'https'
 import * as crypto from 'crypto'
 import { logger } from '@/lib/utils/logger'
+import { isRedisConfigured, redisCredentials } from '@/lib/config/redis-env'
 
 /**
  * Redis-based rate limiter with spoof-resistant client identification
@@ -47,11 +48,7 @@ export function assertRateLimitRuntimeReady(options?: {
     )
   }
 
-  const redisAvailable =
-    options?.redisAvailable ??
-    Boolean(
-      process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    )
+  const redisAvailable = options?.redisAvailable ?? isRedisConfigured()
   if (!redisAvailable) {
     throw new Error(
       'Redis configuration required in production for distributed rate limiting. ' +
@@ -83,8 +80,7 @@ export class RedisRateLimiter {
   }
 
   constructor() {
-    const redisUrl = process.env.UPSTASH_REDIS_REST_URL
-    const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+    const { url: redisUrl, token: redisToken } = redisCredentials()
 
     if (redisUrl && redisToken) {
       try {

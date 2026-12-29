@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Reads the Redis settings that Vercel's Upstash integration fills in, ahead of ones typed by hand
 - Tests of the real code, coverage limits, and browser and accessibility tests on every pull request
 
 ### Changed

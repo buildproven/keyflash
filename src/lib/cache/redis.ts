@@ -8,6 +8,7 @@ import {
   RedisConfigurationError,
 } from './errors'
 import * as crypto from 'crypto'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 /**
  * Redis Cache Client
@@ -43,8 +44,8 @@ class RedisCache {
   private defaultTTL = 7 * 24 * 60 * 60 // 7 days in seconds
 
   constructor(config?: CacheConfig) {
-    const url = config?.url || process.env.UPSTASH_REDIS_REST_URL
-    const token = config?.token || process.env.UPSTASH_REDIS_REST_TOKEN
+    const url = config?.url || redisCredentials().url
+    const token = config?.token || redisCredentials().token
     const ttl = config?.ttl || this.defaultTTL
 
     // Check privacy mode - defaults to false; set PRIVACY_MODE=true to disable caching

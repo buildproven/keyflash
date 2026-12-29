@@ -91,15 +91,16 @@ No environment variables required. The app runs with sample data.
 
 ### Production Configuration
 
-| Variable                            | Required       | Description                           |
-| ----------------------------------- | -------------- | ------------------------------------- |
-| `KEYWORD_API_PROVIDER`              | Yes            | `mock`, `dataforseo`, or `google-ads` |
-| `DATAFORSEO_API_LOGIN`              | For DataForSEO | Your DataForSEO username              |
-| `DATAFORSEO_API_PASSWORD`           | For DataForSEO | Your DataForSEO password              |
-| `UPSTASH_REDIS_REST_URL`            | Recommended    | Redis URL for caching                 |
-| `UPSTASH_REDIS_REST_TOKEN`          | Recommended    | Redis auth token                      |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | For auth       | Clerk public key                      |
-| `CLERK_SECRET_KEY`                  | For auth       | Clerk secret key                      |
+| Variable                               | Required       | Description                                          |
+| -------------------------------------- | -------------- | ---------------------------------------------------- |
+| `KEYWORD_API_PROVIDER`                 | Yes            | `mock`, `dataforseo`, or `google-ads`                |
+| `DATAFORSEO_API_LOGIN`                 | For DataForSEO | Your DataForSEO username                             |
+| `DATAFORSEO_API_PASSWORD`              | For DataForSEO | Your DataForSEO password                             |
+| `UPSTASH_REDIS_REST_URL`               | Recommended    | Redis URL for caching                                |
+| `UPSTASH_REDIS_REST_TOKEN`             | Recommended    | Redis auth token                                     |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Set by Vercel  | Used first when the Upstash integration is connected |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`    | For auth       | Clerk public key                                     |
+| `CLERK_SECRET_KEY`                     | For auth       | Clerk secret key                                     |
 
 ### Optional Configuration
 

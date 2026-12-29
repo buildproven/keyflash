@@ -10,6 +10,7 @@ import {
   createSuccessResponse,
   type HttpError,
 } from '@/lib/utils/error-handler'
+import { isRedisConfigured } from '@/lib/config/redis-env'
 
 // Route segment config for security
 export const runtime = 'nodejs'
@@ -56,9 +57,7 @@ async function checkRedis(): Promise<HealthCheckResult> {
 
   try {
     const privacyMode = process.env.PRIVACY_MODE === 'true'
-    const redisConfigured = !!(
-      process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    )
+    const redisConfigured = isRedisConfigured()
 
     // Handle privacy mode - cache disabled is expected and healthy
     if (privacyMode) {
@@ -108,10 +107,7 @@ async function checkRedis(): Promise<HealthCheckResult> {
       responseTime: Date.now() - start,
       error: error instanceof Error ? error.message : 'Unknown Redis error',
       details: {
-        configured: !!(
-          process.env.UPSTASH_REDIS_REST_URL &&
-          process.env.UPSTASH_REDIS_REST_TOKEN
-        ),
+        configured: isRedisConfigured(),
       },
     }
   }

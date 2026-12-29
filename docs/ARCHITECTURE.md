@@ -129,4 +129,4 @@ _Updated 2025-12-30 with saved searches and lazy loading features_
 
 ---
 
-> **BuildProven LLC** · [buildproven.ai](https://buildproven.ai)
+> **Vibe Build Lab LLC (BuildProven)** · [buildproven.ai](https://buildproven.ai)

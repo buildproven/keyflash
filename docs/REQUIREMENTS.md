@@ -913,4 +913,4 @@ _Run `vbl qa` to verify requirements traceability_
 
 ---
 
-> **BuildProven LLC** · [buildproven.ai](https://buildproven.ai)
+> **Vibe Build Lab LLC (BuildProven)** · [buildproven.ai](https://buildproven.ai)

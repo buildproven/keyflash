@@ -92,4 +92,4 @@ Last updated: November 29, 2025
 
 ---
 
-> **BuildProven LLC** · [buildproven.ai](https://buildproven.ai)
+> **Vibe Build Lab LLC (BuildProven)** · [buildproven.ai](https://buildproven.ai)

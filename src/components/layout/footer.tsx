@@ -51,7 +51,7 @@ export function Footer() {
 
           {/* Copyright */}
           <div className="text-sm text-slate-600 dark:text-slate-400">
-            © {currentYear} BuildProven LLC
+            © {currentYear} Vibe Build Lab LLC (BuildProven)
           </div>
         </div>
       </div>

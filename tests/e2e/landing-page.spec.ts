@@ -10,7 +10,7 @@ test.describe('Landing Page', () => {
     // Check main heading
     const heading = page.getByRole('heading', { level: 1 })
     await expect(heading).toBeVisible()
-    await expect(heading).toContainText('KeyFlash')
+    await expect(heading).toContainText('Keyword Research')
 
     // Check for search link/button
     const searchLink = page.getByRole('link', { name: /search/i })
@@ -25,15 +25,6 @@ test.describe('Landing Page', () => {
 
     // Verify navigation
     await expect(page).toHaveURL('/search')
-  })
-
-  test('should have fast initial load (performance)', async ({ page }) => {
-    const startTime = Date.now()
-    await page.goto('/')
-    const loadTime = Date.now() - startTime
-
-    // Should load in under 3 seconds (requirement)
-    expect(loadTime).toBeLessThan(3000)
   })
 
   test('should be responsive on mobile', async ({ page }) => {

@@ -101,7 +101,7 @@ export function RelatedKeywordsModal({
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to fetch related keywords')
+        throw new Error(errorData.message || 'Failed to fetch related keywords')
       }
 
       const data = await response.json()

@@ -315,8 +315,8 @@ describe('Webhook Idempotency', () => {
         { ex: 72 * 60 * 60 }
       )
 
-      // But should NOT be deleted because this is a business logic error, not infrastructure
-      // Infrastructure errors (UserServiceUnavailableError) would trigger deletion
+      // And removed again: the event was not handled, so Stripe's retry must run
+      expect(mockRedis.del).toHaveBeenCalledWith('stripe-webhook:evt_006')
     })
 
     it('should preserve processed mark on validation error', async () => {
@@ -473,20 +473,18 @@ describe('Webhook Idempotency', () => {
   })
 
   describe('Redis Failure Scenarios', () => {
-    it('should fail closed when Redis check fails', async () => {
+    // This used to expect a 200 "duplicate". Stripe stops retrying on a 200, so a
+    // database blip lost the customer's paid upgrade. A 503 makes Stripe try again.
+    it('should ask Stripe to retry when the Redis check fails', async () => {
       const request = createWebhookRequest(
         'evt_011',
         'checkout.session.completed'
       )
-
-      // Simulate Redis failure on exists check
       mockRedis.exists.mockRejectedValue(new Error('Redis connection failed'))
 
       const response = await POST(request)
-      const data = await response.json()
 
-      // Should treat as duplicate (fail closed)
-      expect(data.duplicate).toBe(true)
+      expect(response.status).toBe(503)
       expect(mockRedis.set).not.toHaveBeenCalled()
     })
 

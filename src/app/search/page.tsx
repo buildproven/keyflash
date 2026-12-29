@@ -291,7 +291,7 @@ export default function SearchPage() {
         <nav className="mb-8" aria-label="Breadcrumb">
           <Link
             href="/"
-            className="text-primary-600 hover:text-primary-700 hover:underline"
+            className="text-primary-600 dark:text-sky-400 hover:text-primary-700 dark:hover:text-sky-300 hover:underline"
             aria-label="Go back to home page"
           >
             ← Back to Home

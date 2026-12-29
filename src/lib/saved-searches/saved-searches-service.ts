@@ -150,8 +150,14 @@ class SavedSearchesService {
         },
       }
 
-      // Store the search data
-      await client.set(searchKey, savedSearch, { ex: SAVED_SEARCH_TTL })
+      // Store the search data. If that fails, give the slot back: an ID with no
+      // search behind it would count against the limit for good.
+      try {
+        await client.set(searchKey, savedSearch, { ex: SAVED_SEARCH_TTL })
+      } catch (error) {
+        await client.srem(indexKey, searchId).catch(() => undefined)
+        throw error
+      }
 
       logger.info('Created saved search', {
         module: 'SavedSearchesService',

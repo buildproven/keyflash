@@ -98,7 +98,7 @@ export function ContentBriefModal({
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to generate content brief')
+        throw new Error(errorData.message || 'Failed to generate content brief')
       }
 
       const data = await response.json()

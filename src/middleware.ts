@@ -64,7 +64,6 @@ function validateCsrfToken(req: NextRequest): boolean {
     return false
   }
 
-  // Constant-time comparison to prevent timing attacks
   return token === cookieToken
 }
 
@@ -167,7 +166,10 @@ export default clerkMiddleware(async (auth, req) => {
     if (!existingToken) {
       const token = generateCsrfToken()
       response.cookies.set('csrf-token', token, {
-        httpOnly: true,
+        // Must stay readable by the page: src/lib/utils/csrf.ts copies it into the
+        // X-CSRF-Token header. Hiding it made every search fail with a 403.
+        // It isn't a login: another site still can't read it.
+        httpOnly: false,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         path: '/',

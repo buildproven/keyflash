@@ -61,11 +61,11 @@ npm run dev
      DATAFORSEO_API_PASSWORD=your_password
      ```
 
-2. **Redis** (for caching):
+2. **Redis** (optional: caching, saved searches and paid plans):
    - Use [Upstash](https://upstash.com/) (free tier available)
    - Or run locally: `npm run redis:start`
 
-3. **Authentication** (optional):
+3. **Authentication**: searching needs a signed-in user. Without keys, Clerk runs in a temporary local mode. For your own:
    - Sign up at [Clerk](https://clerk.com/)
    - Add keys to `.env.local`
 

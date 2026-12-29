@@ -98,8 +98,7 @@ Users can save, load, and delete keyword searches:
 
 1. **Rate limiting**: Redis-based, 10 req/hour per IP
 2. **Input validation**: Zod schemas
-3. **SSRF protection**: URL validation for external fetches
-4. **Token encryption**: AES-256-GCM
+3. **Token encryption**: AES-256-GCM
 
 ### Caching
 

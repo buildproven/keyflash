@@ -108,6 +108,8 @@ export const StripeCheckoutSessionSchema = z.object({
   object: z.literal('checkout.session'),
   customer: StripeCustomerSchema.nullable(),
   subscription: z.union([z.string(), z.null()]), // Subscription ID or null
+  // Zod drops keys it isn't told about: the webhook's fallback lookup needs this one
+  customer_email: z.string().nullable().optional(),
   metadata: z.record(z.string(), z.string()).nullable().optional(),
   payment_status: z.string().optional(),
   status: z.string().optional(),
@@ -124,6 +126,7 @@ export const StripeSubscriptionSchema = z.object({
     'incomplete',
     'incomplete_expired',
     'past_due',
+    'paused',
     'trialing',
     'unpaid',
   ]),
@@ -142,14 +145,4 @@ export const StripeSubscriptionSchema = z.object({
   metadata: z.record(z.string(), z.string()).nullable().optional(),
   current_period_end: z.number().optional(),
   cancel_at_period_end: z.boolean().optional(),
-})
-
-// Stripe Invoice schema (for future use)
-export const StripeInvoiceSchema = z.object({
-  id: z.string(),
-  object: z.literal('invoice'),
-  customer: StripeCustomerSchema,
-  subscription: z.union([z.string(), z.null()]),
-  status: z.enum(['draft', 'open', 'paid', 'uncollectible', 'void']).nullable(),
-  metadata: z.record(z.string(), z.string()).nullable().optional(),
 })

@@ -60,6 +60,8 @@ export function assertRateLimitRuntimeReady(options?: {
   }
 }
 
+let localHmacKey: string | undefined
+
 export class RedisRateLimiter {
   private redis: Redis | null = null
   private fallbackStore = new Map<string, RateLimitEntry>()
@@ -144,13 +146,18 @@ export class RedisRateLimiter {
     const clientIp = this.getTrustedClientIp(request) || 'unknown'
 
     // Create HMAC of user-agent to make spoofing more difficult
-    const hmacKey = process.env.RATE_LIMIT_HMAC_SECRET
+    // SEC-013: never a fixed fallback, which attackers could pre-compute.
+    // Production must set one. Elsewhere a random key per process is as safe,
+    // and lets a fresh copy run without any set-up.
+    const hmacKey =
+      process.env.RATE_LIMIT_HMAC_SECRET ||
+      (this.isProduction
+        ? undefined
+        : (localHmacKey ??= crypto.randomBytes(32).toString('hex')))
 
-    // SEC-013 FIX: Require HMAC secret in ALL environments for security
-    // Removed insecure fallback - attackers could pre-compute client IDs
     if (!hmacKey) {
       throw this.createConfigError(
-        'RATE_LIMIT_HMAC_SECRET required in all environments; rate limiting cannot safely identify clients without it.'
+        'RATE_LIMIT_HMAC_SECRET is required in production; rate limiting cannot safely identify clients without it.'
       )
     }
 

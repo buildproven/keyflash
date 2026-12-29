@@ -14,7 +14,7 @@ npm test                     # Run all Vitest tests
 npm run test:unit            # Unit tests only
 npm run test:integration     # Integration tests only
 npm run test:e2e             # Playwright E2E tests
-npm run test:coverage:check  # Coverage with 70% gate
+npm run test:coverage:check  # Coverage: 90% lines, 85% branches
 npm run quality:check        # type-check + lint + tests
 npm run redis:start          # Start local Redis (Docker)
 npm run security:audit       # npm audit (high severity)
@@ -61,7 +61,6 @@ All providers implement `KeywordAPIProvider` from `src/lib/api/types.ts`. Withou
 | `saved-searches/`       | CRUD for user saved searches in Redis              |
 | `user/`                 | User service (tier resolution, Redis persistence)  |
 | `validation/schemas.ts` | Zod schemas for all API inputs                     |
-| `ssrf-protection.ts`    | URL validation for external fetches                |
 
 ### API Routes (`src/app/api/`)
 
@@ -99,9 +98,9 @@ All providers implement `KeywordAPIProvider` from `src/lib/api/types.ts`. Withou
 ## Testing
 
 - Vitest with `happy-dom` for unit/integration/component tests
-- Playwright for E2E (`tests/e2e/`)
+- Playwright for E2E (`tests/e2e/`): search, refusals, export, accessibility. Runs on every PR (`release-bar.yml`)
 - Test files: `*.test.ts`, `*.test.tsx`, `*.spec.ts` under `tests/`
-- Coverage minimum: 70% lines and functions
+- Coverage minimum: 90% lines, functions and statements, 85% branches (`vitest.config`)
 - Test scopes: `tests/unit/`, `tests/integration/`, `tests/e2e/`, `tests/smoke/`, `tests/config-validation/`, `tests/quality-automation/`
 - Schema and DB config in `prisma/`. Long-form technical docs in `docs/`.
 
@@ -138,3 +137,21 @@ Copy `.env.example` to `.env.local`. Key variables:
 ---
 
 **Last Updated:** 2026-03-01
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

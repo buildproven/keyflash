@@ -92,6 +92,20 @@ function getDefaultKeywordData(keyword: string): KeywordData {
   }
 }
 
+/**
+ * A request can succeed while the task inside it fails, for example when the
+ * account is out of credit. Without this check every keyword came back as 0
+ * searches, looked real, and was cached for 7 days.
+ */
+function assertTaskSucceeded(data: DataForSEOResponse): void {
+  const task = data.tasks?.[0]
+  if (task?.status_code && task.status_code >= 40000) {
+    throw new Error(
+      `DataForSEO task error (${task.status_code}): ${task.status_message}`
+    )
+  }
+}
+
 function extractKeywordFromResult(result: DataForSEOResultItem): string | null {
   return (
     result.keyword ||
@@ -324,6 +338,7 @@ export class DataForSEOProvider implements KeywordAPIProvider {
           `DataForSEO API error (${data.status_code}): ${data.status_message}`
         )
       }
+      assertTaskSucceeded(data)
 
       return data
     } catch (error) {
@@ -378,7 +393,7 @@ export class DataForSEOProvider implements KeywordAPIProvider {
     metrics: DataForSEOKeywordMetrics
   ): KeywordData {
     const searchVolume = metrics.search_volume || 0
-    const difficulty = metrics.keyword_difficulty || 50
+    const difficulty = metrics.keyword_difficulty ?? 50
     const cpc = metrics.cpc || 0
     const competition = this.mapCompetition(
       metrics.competition_level,
@@ -584,6 +599,7 @@ export class DataForSEOProvider implements KeywordAPIProvider {
           `DataForSEO API error (${data.status_code}): ${data.status_message}`
         )
       }
+      assertTaskSucceeded(data)
 
       return this.transformRelatedKeywordsResponse(data, keyword)
     } catch (error) {
@@ -630,7 +646,7 @@ export class DataForSEOProvider implements KeywordAPIProvider {
         const relatedKeyword: RelatedKeyword = {
           keyword,
           searchVolume,
-          difficulty: metrics.keyword_difficulty || 50,
+          difficulty: metrics.keyword_difficulty ?? 50,
           cpc,
           competition,
           intent: this.inferIntent(searchVolume, cpc, competition),

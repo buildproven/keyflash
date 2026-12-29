@@ -80,8 +80,9 @@ async function isEventProcessed(eventId: string): Promise<boolean> {
       eventId,
       module: 'StripeWebhook',
     })
-    // FAIL CLOSED: Assume processed to prevent duplicate billing
-    return true
+    // We don't know. Answering "duplicate" would make Stripe stop retrying and
+    // lose a paid upgrade, so ask it to try again instead.
+    throw new InfrastructureError('Could not check webhook idempotency')
   }
 }
 
@@ -95,10 +96,17 @@ async function markEventProcessed(eventId: string): Promise<void> {
     throw new InfrastructureError('Redis unavailable for webhook idempotency')
   }
 
-  // No try-catch - let errors propagate to trigger 503 response
-  await redis.set(`${WEBHOOK_EVENT_PREFIX}${eventId}`, '1', {
-    ex: WEBHOOK_EVENT_TTL_SECONDS,
-  })
+  try {
+    await redis.set(`${WEBHOOK_EVENT_PREFIX}${eventId}`, '1', {
+      ex: WEBHOOK_EVENT_TTL_SECONDS,
+    })
+  } catch (error) {
+    logger.error('Failed to mark webhook event as processed', error, {
+      eventId,
+      module: 'StripeWebhook',
+    })
+    throw new InfrastructureError('Could not mark webhook event as processed')
+  }
 }
 
 /**
@@ -191,24 +199,24 @@ export async function POST(request: NextRequest) {
 
   logger.info('Stripe webhook received', { type: event.type, id: event.id })
 
-  // Idempotency check: skip if event already processed
-  if (await isEventProcessed(event.id)) {
-    logger.info('Stripe webhook event already processed (idempotent)', {
-      type: event.type,
-      id: event.id,
-    })
-    // ARCH-001: Add API version header
-    return NextResponse.json(
-      { received: true, duplicate: true },
-      { headers: { 'API-Version': CURRENT_API_VERSION } }
-    )
-  }
-
-  // SEC-011 FIX: Mark event as processed BEFORE business logic (optimistic locking)
-  // This prevents duplicate processing if Redis fails during business logic
-  await markEventProcessed(event.id)
-
   try {
+    // Idempotency check: skip if event already processed
+    if (await isEventProcessed(event.id)) {
+      logger.info('Stripe webhook event already processed (idempotent)', {
+        type: event.type,
+        id: event.id,
+      })
+      // ARCH-001: Add API version header
+      return NextResponse.json(
+        { received: true, duplicate: true },
+        { headers: { 'API-Version': CURRENT_API_VERSION } }
+      )
+    }
+
+    // SEC-011 FIX: Mark event as processed BEFORE business logic (optimistic locking)
+    // This prevents duplicate processing if Redis fails during business logic
+    await markEventProcessed(event.id)
+
     switch (event.type) {
       case 'checkout.session.completed': {
         // TYPE-001 FIX: Validate with Zod instead of type assertion
@@ -256,15 +264,16 @@ export async function POST(request: NextRequest) {
       { headers: { 'API-Version': CURRENT_API_VERSION } }
     )
   } catch (err) {
+    // SEC-011 FIX: whatever went wrong, the event was not handled. Delete the
+    // processed mark, or Stripe's retry is dismissed as a duplicate.
+    await deleteEventProcessedMark(event.id)
+
     // FIX-005: Return 503 for infrastructure errors so Stripe retries
     if (
       err instanceof InfrastructureError ||
       err instanceof UserServiceUnavailableError ||
       err instanceof UserServiceOperationError
     ) {
-      // SEC-011 FIX: Delete processed mark so Stripe can retry
-      await deleteEventProcessedMark(event.id)
-
       logger.error('Stripe webhook infrastructure error (will retry)', {
         type: event.type,
         error: err,

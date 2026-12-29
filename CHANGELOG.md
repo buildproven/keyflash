@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Search, content briefs and saving were rejected with a 403 in every real browser: the page could not read the CSRF cookie
+- A failed DataForSEO task (such as no credit) showed 0 searches for every keyword and was cached for 7 days. It is now an error
+- A paid upgrade could be lost if Redis failed while a Stripe webhook arrived, or if the webhook failed for any other reason
+- The email fallback for matching a payment to an account never worked
+- A self-hosted copy with billing off needed Redis and a secret before it could search
+- The circuit breaker did not reopen after a failed recovery attempt
+- A failed save used up one of the 50 saved searches
+- A real difficulty of 0 showed as 50, and pop-ups hid the reason for an error
+
+### Removed
+
+- SSRF protection module that nothing used, and tests that only tested copies of the code
+
+### Added
+
+- Tests of the real code, coverage limits, and browser and accessibility tests on every pull request
+
 ### Changed
 
 - **98% Quality Standard Achieved** - Comprehensive production-perfect quality improvements

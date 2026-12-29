@@ -14,6 +14,7 @@
  * - Failure threshold: 5 failures within window → OPEN
  * - Timeout: 60 seconds in OPEN state before trying HALF_OPEN
  * - Success threshold: 2 successes in HALF_OPEN → CLOSED
+ * - Any failure in HALF_OPEN → OPEN again
  */
 
 import { logger } from '@/lib/utils/logger'
@@ -192,10 +193,11 @@ export class CircuitBreaker {
       error: error instanceof Error ? error.message : 'Unknown error',
     })
 
-    // Check if we should open circuit
+    // Open on too many failures, or at once if a recovery attempt fails: the old
+    // failures have aged out of the window by then, so a count would miss it
     if (
-      this.state !== 'OPEN' &&
-      this.failures >= this.config.failureThreshold
+      this.state === 'HALF_OPEN' ||
+      (this.state === 'CLOSED' && this.failures >= this.config.failureThreshold)
     ) {
       this.state = 'OPEN'
       this.nextAttemptTime = now + this.config.resetTimeout

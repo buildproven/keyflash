@@ -18,8 +18,6 @@ const nextConfig = {
       'stripe',
     ],
     webpackBuildWorker: true,
-    // PERF: Enable optimized CSS loading
-    optimizeCss: true,
   },
 
   // Performance: Optimize images

@@ -136,7 +136,7 @@ export function KeywordSearchForm({
                 })
               }
               disabled={isLoading}
-              className="mr-2 h-4 w-4 border-gray-300 text-primary-600 focus:ring-primary-500"
+              className="mr-2 h-4 w-4 border-gray-300 text-primary-600 dark:text-sky-400 focus:ring-primary-500"
               aria-describedby="phrase-description"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">
@@ -162,7 +162,7 @@ export function KeywordSearchForm({
                 })
               }
               disabled={isLoading}
-              className="mr-2 h-4 w-4 border-gray-300 text-primary-600 focus:ring-primary-500"
+              className="mr-2 h-4 w-4 border-gray-300 text-primary-600 dark:text-sky-400 focus:ring-primary-500"
               aria-describedby="exact-description"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">

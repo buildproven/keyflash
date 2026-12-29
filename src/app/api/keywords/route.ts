@@ -95,11 +95,12 @@ export async function POST(request: NextRequest) {
       { email?: string } | undefined
     const email = sessionClaims?.email || `${userId}@keyflash.local`
 
-    // Get user from database (or create if new) - race-condition safe
-    const user = await userService.getOrCreateUser(userId, email)
+    // Accounts and limits exist only when billing is on. Without it a search must
+    // not need a database, or a self-hosted copy could never search at all.
+    if (isBillingEnabled()) {
+      // Get user from database (or create if new) - race-condition safe
+      const user = await userService.getOrCreateUser(userId, email)
 
-    // Only check limits when billing is enabled
-    if (isBillingEnabled() && user) {
       // PERF-012: Pass user data to avoid redundant Redis GET
       const limitCheck = await userService.checkKeywordLimit(userId, user)
 
@@ -184,7 +185,7 @@ export async function POST(request: NextRequest) {
     // - Inaccurate usage data
     // - Users exceeding limits without tracking
     // - Billing discrepancies
-    if (userId) {
+    if (isBillingEnabled()) {
       await userService.incrementKeywordUsage(userId, validated.keywords.length)
     }
 

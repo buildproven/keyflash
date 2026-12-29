@@ -17,6 +17,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
+      // The release bar for public projects. `npm run test:coverage` fails below it.
+      thresholds: { lines: 90, functions: 90, statements: 90, branches: 85 },
       exclude: [
         'node_modules/',
         'tests/',

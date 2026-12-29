@@ -314,7 +314,7 @@ export class GoogleAdsProvider implements KeywordAPIProvider {
 
       // Extract metrics
       const searchVolume = metrics.avg_monthly_searches || 0
-      const competitionIndex = metrics.competition_index || 50
+      const competitionIndex = metrics.competition_index ?? 50
       const lowBidMicros = metrics.low_top_of_page_bid_micros || 0
       const highBidMicros = metrics.high_top_of_page_bid_micros || 0
 

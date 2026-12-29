@@ -1,0 +1,30 @@
+name: Release bar
+
+# Coverage limits, and the real app in a real browser. Before this ran, a bug that
+# rejected every search passed 810 unit tests.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release-bar-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  release-bar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium

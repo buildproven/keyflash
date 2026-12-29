@@ -173,6 +173,15 @@ export class SerpService {
         )
       }
 
+      // The request can succeed while the task inside it fails, for example when
+      // the account is out of credit. That is an error, not "no results".
+      const task = data.tasks?.[0]
+      if (task?.status_code && task.status_code >= 40000) {
+        throw new Error(
+          `SERP task error (${task.status_code}): ${task.status_message}`
+        )
+      }
+
       return { ...this.transformSerpResponse(data), source: 'live' }
     } catch (error) {
       logger.error('SERP API error', error, { module: 'SerpService' })
@@ -307,7 +316,8 @@ export class SerpService {
     for (const result of results) {
       // Extract meaningful phrases from title and description
       const text = `${result.title} ${result.description}`.toLowerCase()
-      const phrases = this.extractPhrases(text)
+      // A set: one page repeating a phrase is still one page
+      const phrases = new Set(this.extractPhrases(text))
 
       for (const phrase of phrases) {
         topicCounts.set(phrase, (topicCounts.get(phrase) || 0) + 1)

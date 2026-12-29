@@ -2,6 +2,7 @@ import { Redis } from '@upstash/redis'
 import * as https from 'https'
 import { logger } from '@/lib/utils/logger'
 import { UserDataSchema } from '@/lib/validation/domain-schemas'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 // FIX: Custom error classes for distinguishing service failures from "not found"
 export class UserServiceUnavailableError extends Error {
@@ -51,8 +52,7 @@ class UserService {
   private isConfigured = false
 
   constructor() {
-    const url = process.env.UPSTASH_REDIS_REST_URL
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN
+    const { url, token } = redisCredentials()
 
     if (url && token) {
       try {

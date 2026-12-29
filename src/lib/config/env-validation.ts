@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { logger } from '@/lib/utils/logger'
+import { isRedisConfigured } from '@/lib/config/redis-env'
 
 /**
  * Environment Configuration Validation
@@ -99,7 +100,7 @@ function validateProviderConfig(env: z.infer<typeof envSchema>): void {
 // Validate Redis configuration for production
 function validateRedisConfig(env: z.infer<typeof envSchema>): void {
   if (env.NODE_ENV === 'production' && env.PRIVACY_MODE !== 'true') {
-    if (!env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) {
+    if (!isRedisConfigured()) {
       logger.warn(
         '⚠️  Production environment detected without Redis configuration. ' +
           'Caching will be disabled, which may impact performance. ' +
@@ -173,7 +174,7 @@ export function validateEnvironment() {
       { module: 'EnvValidation' }
     )
     logger.info(
-      `💾 Redis: ${env.UPSTASH_REDIS_REST_URL ? 'configured' : 'not configured'}`,
+      `💾 Redis: ${isRedisConfigured() ? 'configured' : 'not configured'}`,
       { module: 'EnvValidation' }
     )
 

@@ -16,6 +16,7 @@ import {
 import { isBillingEnabled } from '@/lib/billing'
 import { handleAPIError, type HttpError } from '@/lib/utils/error-handler'
 import { CURRENT_API_VERSION } from '@/lib/utils/api-version'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 // FIX-005: Custom error for infrastructure failures that should trigger retry
 class InfrastructureError extends Error {
@@ -35,8 +36,7 @@ const WEBHOOK_EVENT_PREFIX = 'stripe-webhook:'
 let webhookRedis: Redis | null = null
 function getWebhookRedis(): Redis | null {
   if (webhookRedis) return webhookRedis
-  const url = process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+  const { url, token } = redisCredentials()
   if (!url || !token) return null
   try {
     webhookRedis = new Redis({

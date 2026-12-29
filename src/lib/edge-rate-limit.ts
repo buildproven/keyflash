@@ -12,6 +12,7 @@
 
 import { logger } from '@/lib/utils/logger'
 import { fetchWithTimeout, API_TIMEOUTS } from '@/lib/utils/fetch-with-timeout'
+import { redisCredentials } from '@/lib/config/redis-env'
 
 // FIX-013: Maximum entries in memory store to prevent unbounded growth
 const MAX_MEMORY_ENTRIES = 10000
@@ -202,8 +203,7 @@ let cachedStorage: RateLimitStorage | null = null
 function getStorage(): RateLimitStorage {
   if (cachedStorage) return cachedStorage
 
-  const redisUrl = process.env.UPSTASH_REDIS_REST_URL
-  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN
+  const { url: redisUrl, token: redisToken } = redisCredentials()
 
   if (process.env.NODE_ENV === 'production' && (!redisUrl || !redisToken)) {
     // FIX-014: Use logger instead of console.error

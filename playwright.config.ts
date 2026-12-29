@@ -64,8 +64,8 @@ export default defineConfig({
 
   // Run your local dev server before starting the tests
   webServer: {
-    // CI= : Clerk only runs without keys outside CI
-    command: 'CI= npm run dev',
+    // Clerk only runs without keys when it can't tell it is in CI
+    command: 'CI= GITHUB_ACTIONS= npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

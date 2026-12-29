@@ -44,4 +44,4 @@ This Code of Conduct is adapted from the [Contributor Covenant](https://www.cont
 
 ---
 
-> **BuildProven LLC** · [buildproven.ai](https://buildproven.ai)
+> **Vibe Build Lab LLC (BuildProven)** · [buildproven.ai](https://buildproven.ai)

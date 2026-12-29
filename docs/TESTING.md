@@ -169,4 +169,4 @@ All tests must pass before merge.
 
 ---
 
-> **BuildProven LLC** · [buildproven.ai](https://buildproven.ai)
+> **Vibe Build Lab LLC (BuildProven)** · [buildproven.ai](https://buildproven.ai)
